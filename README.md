@@ -13,6 +13,7 @@ Free to use, free to contribute.
 | Skill | Technical Name | Domain | Description |
 |---|---|---|---|
 | [Anime.js](./animejs/) | `animejs` | UI Animation & Frontend | Building, optimizing, and debugging animations, timelines, timers, layout transitions, and WAAPI with Anime.js in React/Next.js. |
+| [Container Security Audit](./container-security-audit/) | `container-security-audit` | Container Security & DevSecOps | Reusable, language-agnostic Docker/OCI container security audit, vulnerability scanning (CVE triage), hardening, and remediation workflow for local dev or CI. |
 | [Defensive Programming](./defensive-programming/) | `tiger-style` | Reliability & Systems | Assertion-heavy defensive coding style based on TigerBeetle's TigerStyle, NASA/JPL Power of Ten, and negative-space programming. |
 | [Next.js Security Review](./nextjs-security-review/) | `nextjs-security-review` | Web Security | Auditing Next.js (App & Pages Router) for RSC data exposure, Server Actions authorization/IDOR, proxy/middleware bypasses, SSRF, and CVE tracking. |
 | [React Security Review](./react-security-review/) | `react-security-review` | Frontend Security | Auditing React code against OWASP Top 10:2025: XSS prevention (HTML, attributes, URLs), dangerous sinks, SSR/hydration, and CSP. |
@@ -57,7 +58,16 @@ Each skill directory follows a consistent layout:
   - Fresh documentation verification workflow against official Anime.js docs.
 - **References**: `doc-map.md`, `api-patterns.md`, `react-nextjs.md`, `optimization.md`.
 
-### 2. [Defensive Programming (TigerStyle)](./defensive-programming/)
+### 2. [Container Security Audit](./container-security-audit/)
+- **Focus**: Language-agnostic Docker/OCI container security audit, vulnerability scanning, hardening, and verification for local development or CI.
+- **Key points**:
+  - Full audit lifecycle: discovery, static scan, image scan, CVE triage, hardening remediation, rescan, verification, and timestamped reporting.
+  - Multi-layer hardening: base image minimalization, non-root user enforcement, read-only root filesystems, drop capabilities, and build-host risk review.
+  - Integration with security tooling: Trivy, Grype, Syft (SBOM), Docker Scout, and Hadolint.
+  - Non-destructive, verification-backed remediation with strict Conventional Commit output.
+- **References**: `tooling.md`, `cve-triage.md`, `container-hardening.md`, `build-host-security.md`, `ci-and-automation.md`, `audit-report.md`.
+
+### 3. [Defensive Programming (TigerStyle)](./defensive-programming/)
 - **Focus**: Safety-critical, assertion-dense code that fails loudly at the first sign of corruption rather than continuing silently.
 - **Key points**:
   - **Negative-space programming**: Explicitly assert conditions that must *never* happen.
@@ -66,7 +76,7 @@ Each skill directory follows a consistent layout:
   - Short functions (< 70 lines) and explicit error handling on all return values.
 - **References**: `power-of-ten.md` (NASA/JPL), `tiger-style-guide.md` (TigerBeetle), `negative-space-programming.md`.
 
-### 3. [Next.js Security Review](./nextjs-security-review/)
+### 4. [Next.js Security Review](./nextjs-security-review/)
 - **Focus**: Security review and auditing for Next.js App Router and Pages Router.
 - **Key points**:
   - Prevent accidental data leaks across RSC / `"use client"` prop boundaries.
@@ -75,7 +85,7 @@ Each skill directory follows a consistent layout:
   - Tracking known CVEs (RCE, RSC DoS, middleware bypasses).
 - **References**: `data-exposure-rsc.md`, `server-actions-security.md`, `known-cves-and-middleware.md`, `nodejs-hardening.md`, `sources.md`.
 
-### 4. [React Security Review](./react-security-review/)
+### 5. [React Security Review](./react-security-review/)
 - **Focus**: Frontend security auditing aligned with OWASP Top 10:2025.
 - **Key points**:
   - Detection of dangerous sinks: `dangerouslySetInnerHTML`, `innerHTML`, `javascript:` URLs, `eval`.
@@ -83,7 +93,7 @@ Each skill directory follows a consistent layout:
   - Sanitization practices (DOMPurify), SSR/hydration safety, and Content Security Policy (CSP).
 - **References**: `xss-prevention.md`, `owasp-top10-2025-react.md`, `sources.md`.
 
-### 5. [React Flow](./reactflow/)
+### 6. [React Flow](./reactflow/)
 - **Focus**: Building and maintaining node-edge canvases using `@xyflow/react`.
 - **Key points**:
   - Separation of business domain truth from canvas visual state.
@@ -92,7 +102,7 @@ Each skill directory follows a consistent layout:
   - Performance optimization for large-scale graphs.
 - **References**: `doc-map.md`, `implementation-checklist.md`.
 
-### 6. [Spec-Locked TDD](./spec-locked-tdd/)
+### 7. [Spec-Locked TDD](./spec-locked-tdd/)
 - **Focus**: Feature development and regression fixing through a specification-locked Red/Green/Refactor workflow.
 - **Key points**:
   - Shapes observable behavior, invariants, forbidden states, and failure semantics before implementation.
@@ -101,7 +111,7 @@ Each skill directory follows a consistent layout:
   - Includes a deterministic hash-lock helper and an explicit protocol for legitimate specification revisions.
 - **References**: `test-strategy.md`, `workflow-examples.md`, `agent-failure-modes.md`, `defensive-programming-integration.md`, `reading-list.md`.
 
-### 7. [Structural Refactor](./structural-refactor/)
+### 8. [Structural Refactor](./structural-refactor/)
 - **Focus**: Diagnose and improve structural degradation while preserving observable behavior and avoiding arbitrary file splitting.
 - **Key points**:
   - Two explicit modes: read-only **audit** and verified, behavior-preserving **refactor**.
@@ -110,7 +120,7 @@ Each skill directory follows a consistent layout:
   - Includes deterministic repository inventory and Git temporal-coupling helpers, plus routing and adversarial evaluations.
 - **References**: `hotspot-signals.md`, `decision-model.md`, `refactoring-protocol.md`, `evidence.md`.
 
-### 8. [WhatsApp Cloud API](./whatsapp-cloud-api/)
+### 9. [WhatsApp Cloud API](./whatsapp-cloud-api/)
 - **Focus**: Framework-agnostic rules for Meta WhatsApp Cloud API integrations.
 - **Key points**:
   - Required doc freshness workflow to fetch current Meta docs before changing behavior.
@@ -118,7 +128,7 @@ Each skill directory follows a consistent layout:
   - Config baseline avoiding hardcoded access tokens and phone number IDs.
 - **References**: `doc-map.md`, `messages-api.md`, `templates-media-calling.md`, `webhooks-and-errors.md`.
 
-### 9. [WhatsApp Flows JSON](./whatsapp-flows-json/)
+### 10. [WhatsApp Flows JSON](./whatsapp-flows-json/)
 - **Focus**: Framework-agnostic rules for WhatsApp Flows JSON design, validation, and endpoint integration.
 - **Key points**:
   - Strict adherence to official Meta Flow JSON versions and component limits.
