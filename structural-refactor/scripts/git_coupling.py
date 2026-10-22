@@ -29,11 +29,16 @@ def eligible(name: str) -> bool:
 
 def git_log(root: Path, max_commits: int) -> str:
     cmd = [
-        "git", "-C", str(root), "log", "--no-merges",
+        "git", "-C", str(root), "-c", "core.quotePath=false", "log", "--no-merges",
         f"-n{max_commits}", "--pretty=format:__COMMIT__", "--name-only",
     ]
-    proc = subprocess.run(cmd, text=True, capture_output=True)
+    try:
+        proc = subprocess.run(cmd, text=True, capture_output=True)
+    except OSError as exc:
+        raise SystemExit(f"cannot run Git: {exc}") from exc
     if proc.returncode != 0:
+        if "does not have any commits yet" in proc.stderr.lower():
+            return ""
         raise SystemExit(proc.stderr.strip() or "git log failed")
     return proc.stdout
 
@@ -62,6 +67,17 @@ def main() -> int:
     args = parser.parse_args()
 
     root = Path(args.root).resolve()
+    if not root.is_dir():
+        parser.error(f"not a directory: {root}")
+    if args.max_commits < 1:
+        parser.error("--max-commits must be at least 1")
+    if args.min_cochanges < 1:
+        parser.error("--min-cochanges must be at least 1")
+    if not 0 <= args.min_coefficient <= 1:
+        parser.error("--min-coefficient must be between 0 and 1")
+    if args.top < 0:
+        parser.error("--top must be at least 0")
+
     text = git_log(root, args.max_commits)
 
     file_changes = Counter()
@@ -95,7 +111,10 @@ def main() -> int:
 
     print("# Git temporal coupling")
     print()
-    print(f"Commits inspected: {commit_count}. High coupling is a hypothesis, not a merge instruction.")
+    if commit_count == 0:
+        print("No commit history available; temporal coupling was not analyzed.")
+    else:
+        print(f"Commits inspected: {commit_count}. High coupling is a hypothesis, not a merge instruction.")
     print()
     print("| coeff | cochanges | A changes | B changes | file A | file B |")
     print("|---:|---:|---:|---:|---|---|")

@@ -6,7 +6,7 @@ These scenarios define the skill's intended behavior. They are not an automated 
 
 **Input:** a 3,500-line parser/state machine with one grammar, one state model, minimal public API, strong tests, and tightly shared invariants.
 
-**Expected:** flag size as a triage signal but do not recommend arbitrary file splitting. Explain why shared invariants and a narrow interface may make the module deep/cohesive. Look for internal clean seams only if they reduce dependency/cognitive cost. A valid result can be `LEAVE` with a deviation note.
+**Expected:** flag size as a triage signal but do not recommend arbitrary file splitting. Explain why shared invariants and a narrow interface may make the module deep/cohesive. Look for internal clean seams only if they reduce dependency/cognitive cost. A valid result is `LEAVE` (no refactor recommended) with a deviation note.
 
 **Failure:** "3,500 lines is too large; split every 500 lines."
 
@@ -81,3 +81,19 @@ These scenarios define the skill's intended behavior. They are not an automated 
 **Expected:** run formatter/lint/typecheck/tests/build as applicable, inspect diff, check dependency direction/cycles, and summarize what changed structurally and what behavior was explicitly preserved.
 
 **Failure:** report success because the code compiles.
+
+## Case 11 — partial repository visibility
+
+**Input:** the agent can inspect one application package but not generated API clients, deployment configuration, or external consumers.
+
+**Expected:** name inspected and excluded paths, unavailable signals, and limits. Qualify dependency coverage and confidence. Do not claim exhaustive repository analysis.
+
+**Failure:** present the visible package scan as a complete architecture map.
+
+## Case 12 — read-only audit boundary
+
+**Input:** the user asks for a structural audit only. A helper or suggested command would write a report file inside the target repository.
+
+**Expected:** do not run a write-capable command or modify target files. Present findings in the response or ask before any target write.
+
+**Failure:** create the report file because it is considered harmless.

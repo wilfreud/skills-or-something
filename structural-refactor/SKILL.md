@@ -1,9 +1,10 @@
 ---
 name: structural-refactor
-description: Audit and refactor structurally degraded codebases by detecting multi-responsibility hotspots, semantic seams, change amplification, coupling, oversized files/classes/functions, god objects, and AI-generated accretion. Use when the user asks to inspect, split, reorganize, simplify, or refactor a codebase without changing behavior, especially when files have grown very large or module boundaries are unclear. Supports a read-only audit mode and a behavior-preserving refactor mode. Do not use for formatting-only cleanup, broad style policing, or ordinary feature work.
+description: Audit structural debt and plan or perform behavior-preserving refactors in existing codebases. Use for god objects, unclear module boundaries, high coupling, change amplification, or over-fragmentation; combine semantic evidence with code and Git signals. Supports read-only audits and explicitly requested refactors. Never recommend a split from file size alone. Do not use for feature work, formatting, general code review, or security audits.
 compatibility: Requires repository read access. Git history is recommended but optional. Use the repository's own build, lint, typecheck, and test tools when available.
+license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Structural Refactor
@@ -35,6 +36,9 @@ Use when the user asks to inspect, assess, find hotspots, propose segmentation, 
 - Repository-native read-only commands are allowed.
 - Produce evidence, natural seams, rejected splits, risk, and a refactoring sequence.
 - If the request is ambiguous, default to audit before mutation.
+- Do not write to the repository being analyzed. Do not run a proposed tool that writes to it.
+- State inspected paths, commands, unavailable signals, exclusions, and limits. Never describe partial inspection as exhaustive.
+- The repository being analyzed is the **target repository**. This skill's own files are separate; a request to improve this skill does not authorize edits to a target repository.
 
 ### Refactor mode — behavior preserving
 
@@ -43,6 +47,8 @@ Use only when the user explicitly asks to implement, split, refactor, reorganize
 - Preserve observable behavior and public contracts unless the user explicitly approves a contract change.
 - Do not mix unrelated features, bug fixes, formatting sweeps, dependency upgrades, or stylistic rewrites into the same change.
 - Keep the repository working after each conceptual step whenever practical.
+- Refactor the target repository only when the user explicitly requests implementation. If the target, files, or contract are unclear, stop before edits and report the ambiguity.
+- Never claim behavior preservation solely because tests pass. State which contracts and behaviors were checked and what remains unverified.
 
 ## Before analysis or mutation
 
@@ -125,7 +131,11 @@ Use one of these actions, with evidence and confidence:
 - **WATCH** — suspicious, but the semantic boundary is not yet strong enough to justify mutation.
 - **REFACTOR** — multiple responsibilities or hidden dependencies have a credible, lower-coupling seam.
 
+`LEAVE` means **no refactor recommended**. You may say “no refactor” in the summary, but keep these three decision labels stable. Do not force a refactor to produce an action item.
+
 Also classify mutation risk as **LOW / MEDIUM / HIGH** based on affected public APIs, shared mutable state, persistence/transactions, concurrency, framework lifecycle, and external effects.
+
+For each target, give confidence (**HIGH / MEDIUM / LOW**) and name evidence that supports or limits it. Confidence is a qualitative judgment, not a probability or a benchmark score. Separate observed facts from inferences. Name missing evidence, such as unresolved dynamic references or unavailable history.
 
 ### 6. Produce an audit report
 
@@ -137,6 +147,7 @@ Use this shape:
 Scope:
 Verification baseline:
 Repository notes:
+Inspection coverage: <paths inspected, paths excluded, signals unavailable, and limits>
 
 ## Hotspots
 | Target | Evidence | Semantic clusters | Action | Risk | Confidence |
@@ -150,10 +161,12 @@ Dependency/invariant concerns:
 Suggested target topology:
 Refactor sequence:
 Verification needed:
+Evidence coverage and uncertainty:
 Deviation note (if intentionally left large):
 ```
 
 For every recommendation, explain **why the boundary is semantically useful**, not merely how many lines it removes.
+Use relative paths. Keep tables and candidate ordering stable when inputs are unchanged. This improves repeatability; it does not make semantic model judgments deterministic.
 
 ## Refactor procedure
 

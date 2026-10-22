@@ -77,6 +77,10 @@ def iter_source_files(root: Path, include_generated: bool):
         current_path = Path(current)
         for name in files:
             path = current_path / name
+            # Do not follow file symlinks: their contents may live outside the
+            # repository being inspected.
+            if path.is_symlink():
+                continue
             if path.suffix.lower() not in SOURCE_EXTS:
                 continue
             try:
