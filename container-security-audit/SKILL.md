@@ -1,8 +1,9 @@
 ---
 name: container-security-audit
 description: Reusable, language-agnostic Docker/OCI container security audit and remediation skill for local development or CI.
-version: 2.0.0
-last_reviewed: 2026-09-30
+metadata:
+  version: "2.0.0"
+  last_reviewed: "2026-09-30"
 ---
 
 # Container Security Audit
