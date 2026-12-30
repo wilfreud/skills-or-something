@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "languages": ["fr", "en"],
+  "defaultLang": "fr",
+  "tours": [
+    {
+      "id": "welcome",
+      "version": 1,
+      "icon": "👋",
+      "title": { "fr": "Visite rapide", "en": "Quick tour" },
+      "trigger": { "type": "first-visit", "delayMs": 800, "when": "[data-tour=\"add-client\"]" },
+      "steps": [
+        {
+          "id": "welcome-hello",
+          "type": "modal",
+          "icon": "👋",
+          "title": { "fr": "Bienvenue", "en": "Welcome" },
+          "body": {
+            "fr": "Voici une visite de 1 minute. Vous apprenez l'essentiel.",
+            "en": "This is a 1-minute tour. You will learn the basics."
+          },
+          "covers": []
+        },
+        {
+          "id": "welcome-add",
+          "target": "[data-tour=\"add-client\"]",
+          "icon": "➕",
+          "title": { "fr": "Ajouter", "en": "Add" },
+          "body": {
+            "fr": "{tap} ici pour ajouter un client.",
+            "en": "{tap} here to add a client."
+          },
+          "action": "click",
+          "covers": ["F-001"]
+        },
+        {
+          "id": "welcome-search",
+          "target": "[data-tour=\"search\"]",
+          "icon": "🔎",
+          "title": { "fr": "Chercher", "en": "Search" },
+          "body": {
+            "fr": "Tapez un nom ici. Vous retrouvez le client tout de suite.",
+            "en": "Type a name here. You find the client right away."
+          },
+          "covers": ["F-002"]
+        },
+        {
+          "id": "welcome-help",
+          "target": "[data-tour=\"help\"]",
+          "icon": "❓",
+          "title": { "fr": "C'est prêt", "en": "You are ready" },
+          "body": {
+            "fr": "Ajoutez votre premier client. {tap} « Aide » pour revoir la visite.",
+            "en": "Add your first client. {tap} \"Help\" to see this again."
+          },
+          "covers": []
+        }
+      ]
+    },
+    {
+      "id": "export-help",
+      "version": 1,
+      "icon": "📄",
+      "title": { "fr": "Télécharger une facture", "en": "Download an invoice" },
+      "trigger": { "type": "manual" },
+      "steps": [
+        {
+          "id": "export-download",
+          "target": "[data-tour=\"download-invoice\"]",
+          "icon": "📄",
+          "title": { "fr": "Télécharger", "en": "Download" },
+          "body": {
+            "fr": "{tap} ici pour télécharger la facture en PDF.",
+            "en": "{tap} here to download the invoice as a PDF."
+          },
+          "covers": ["F-003"]
+        }
+      ]
+    }
+  ]
+}

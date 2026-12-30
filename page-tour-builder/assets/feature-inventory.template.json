@@ -1,0 +1,58 @@
+[
+  {
+    "id": "F-001",
+    "name": "Add a new client",
+    "category": "create",
+    "where": "Header, button 'New client'",
+    "selector_hint": "[data-tour=\"add-client\"]",
+    "what": "Opens the client form in a side panel",
+    "roles": ["owner", "staff"],
+    "states": ["always"],
+    "scope": "page",
+    "sensitive": false,
+    "status": "core",
+    "reason": ""
+  },
+  {
+    "id": "F-002",
+    "name": "Search clients by name",
+    "category": "search-filter",
+    "where": "Search field above the list",
+    "selector_hint": "[data-tour=\"search\"]",
+    "what": "Filters the list as you type",
+    "roles": ["owner", "staff"],
+    "states": ["always"],
+    "scope": "page",
+    "sensitive": false,
+    "status": "core",
+    "reason": ""
+  },
+  {
+    "id": "F-003",
+    "name": "Download an invoice as PDF",
+    "category": "export-share",
+    "where": "Row action menu, 'Download'",
+    "selector_hint": "[data-tour=\"download-invoice\"]",
+    "what": "Saves the invoice as a PDF file",
+    "roles": ["owner"],
+    "states": ["filled"],
+    "scope": "page",
+    "sensitive": false,
+    "status": "help",
+    "reason": ""
+  },
+  {
+    "id": "F-004",
+    "name": "Delete all client data",
+    "category": "admin",
+    "where": "Settings tab, red button",
+    "selector_hint": "",
+    "what": "Erases the account data",
+    "roles": ["owner"],
+    "states": ["always"],
+    "scope": "page",
+    "sensitive": true,
+    "status": "skip",
+    "reason": "Owner chose not to mention destructive actions in the tour."
+  }
+]

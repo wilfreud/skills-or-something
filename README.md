@@ -17,6 +17,7 @@ Free to use, free to contribute.
 | [Defensive Programming](./defensive-programming/) | `tiger-style` | Reliability & Systems | Assertion-heavy defensive coding style based on TigerBeetle's TigerStyle, NASA/JPL Power of Ten, and negative-space programming. |
 | [Fast Video Render](./fast-video-render/) | `fast-video-render` | Video & Performance | Speeding up video renders (Remotion, ffmpeg, frame-by-frame exports) with techniques chosen for the machine: Apple Silicon, NVIDIA, Intel or AMD GPU, server without a GPU, container, or cloud. |
 | [Next.js Security Review](./nextjs-security-review/) | `nextjs-security-review` | Web Security | Auditing Next.js (App & Pages Router) for RSC data exposure, Server Actions authorization/IDOR, proxy/middleware bypasses, SSRF, and CVE tracking. |
+| [Page Tour Builder](./page-tour-builder/) | `page-tour-builder` | Onboarding & UX | Building a short, plain-language, bilingual (French/English) guided tour for one page of any web app, from a full feature audit to working code. |
 | [React Security Review](./react-security-review/) | `react-security-review` | Frontend Security | Auditing React code against OWASP Top 10:2025: XSS prevention (HTML, attributes, URLs), dangerous sinks, SSR/hydration, and CSP. |
 | [React Flow](./reactflow/) | `reactflow` | Graph & Canvas Visualization | Architecture, typing, and manipulation of interactive node-edge diagrams with `@xyflow/react`. |
 | [Spec-Locked TDD](./spec-locked-tdd/) | `spec-locked-tdd` | Testing & Development Workflow | Driving behavior changes through Red/Green/Refactor while locking the specification and test oracle against silent weakening. |
@@ -96,7 +97,16 @@ Each skill directory follows a consistent layout:
   - Tracking known CVEs (RCE, RSC DoS, middleware bypasses).
 - **References**: `data-exposure-rsc.md`, `server-actions-security.md`, `known-cves-and-middleware.md`, `nodejs-hardening.md`, `sources.md`.
 
-### 6. [React Security Review](./react-security-review/)
+### 6. [Page Tour Builder](./page-tour-builder/)
+- **Focus**: Turning one page of a web app into a short guided tour that a first-time user can follow and finish, including people who read slowly or are not comfortable with technology.
+- **Key points**:
+  - Audits every feature on the page first, from the source and from the rendered DOM.
+  - Asks the user which features matter for the business, then locks goals and invariants in a written brief before any code.
+  - Plain-language copy in French and English, checked by a script along with feature coverage, targets, and tour length.
+  - Includes a dependency-free tour player, for projects that have no tour library.
+- **References**: `audit-checklist.md`, `business-questions.md`, `tour-principles.md`, `plain-language.md`, `implementation.md`.
+
+### 7. [React Security Review](./react-security-review/)
 - **Focus**: Frontend security auditing aligned with OWASP Top 10:2025.
 - **Key points**:
   - Detection of dangerous sinks: `dangerouslySetInnerHTML`, `innerHTML`, `javascript:` URLs, `eval`.
@@ -104,7 +114,7 @@ Each skill directory follows a consistent layout:
   - Sanitization practices (DOMPurify), SSR/hydration safety, and Content Security Policy (CSP).
 - **References**: `xss-prevention.md`, `owasp-top10-2025-react.md`, `sources.md`.
 
-### 7. [React Flow](./reactflow/)
+### 8. [React Flow](./reactflow/)
 - **Focus**: Building and maintaining node-edge canvases using `@xyflow/react`.
 - **Key points**:
   - Separation of business domain truth from canvas visual state.
@@ -113,7 +123,7 @@ Each skill directory follows a consistent layout:
   - Performance optimization for large-scale graphs.
 - **References**: `doc-map.md`, `implementation-checklist.md`.
 
-### 8. [Spec-Locked TDD](./spec-locked-tdd/)
+### 9. [Spec-Locked TDD](./spec-locked-tdd/)
 - **Focus**: Feature development and regression fixing through a specification-locked Red/Green/Refactor workflow.
 - **Key points**:
   - Shapes observable behavior, invariants, forbidden states, and failure semantics before implementation.
@@ -122,7 +132,7 @@ Each skill directory follows a consistent layout:
   - Includes a deterministic hash-lock helper and an explicit protocol for legitimate specification revisions.
 - **References**: `test-strategy.md`, `workflow-examples.md`, `agent-failure-modes.md`, `defensive-programming-integration.md`, `reading-list.md`.
 
-### 9. [Structural Refactor](./structural-refactor/)
+### 10. [Structural Refactor](./structural-refactor/)
 - **Focus**: Diagnose and improve structural degradation while preserving observable behavior and avoiding arbitrary file splitting.
 - **Key points**:
   - Two explicit modes: read-only **audit** and verified, behavior-preserving **refactor**.
@@ -131,7 +141,7 @@ Each skill directory follows a consistent layout:
   - Includes deterministic repository inventory and Git temporal-coupling helpers, plus routing and adversarial evaluations.
 - **References**: `hotspot-signals.md`, `decision-model.md`, `refactoring-protocol.md`, `evidence.md`.
 
-### 10. [WhatsApp Cloud API](./whatsapp-cloud-api/)
+### 11. [WhatsApp Cloud API](./whatsapp-cloud-api/)
 - **Focus**: Framework-agnostic rules for Meta WhatsApp Cloud API integrations.
 - **Key points**:
   - Required doc freshness workflow to fetch current Meta docs before changing behavior.
@@ -139,7 +149,7 @@ Each skill directory follows a consistent layout:
   - Config baseline avoiding hardcoded access tokens and phone number IDs.
 - **References**: `doc-map.md`, `messages-api.md`, `templates-media-calling.md`, `webhooks-and-errors.md`.
 
-### 11. [WhatsApp Flows JSON](./whatsapp-flows-json/)
+### 12. [WhatsApp Flows JSON](./whatsapp-flows-json/)
 - **Focus**: Framework-agnostic rules for WhatsApp Flows JSON design, validation, and endpoint integration.
 - **Key points**:
   - Strict adherence to official Meta Flow JSON versions and component limits.
