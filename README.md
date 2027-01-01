@@ -16,6 +16,7 @@ Free to use, free to contribute.
 | [Container Security Audit](./container-security-audit/) | `container-security-audit` | Container Security & DevSecOps | Reusable, language-agnostic Docker/OCI container security audit, vulnerability scanning (CVE triage), hardening, and remediation workflow for local dev or CI. |
 | [Defensive Programming](./defensive-programming/) | `tiger-style` | Reliability & Systems | Assertion-heavy defensive coding style based on TigerBeetle's TigerStyle, NASA/JPL Power of Ten, and negative-space programming. |
 | [Fast Video Render](./fast-video-render/) | `fast-video-render` | Video & Performance | Speeding up video renders (Remotion, ffmpeg, frame-by-frame exports) with techniques chosen for the machine: Apple Silicon, NVIDIA, Intel or AMD GPU, server without a GPU, container, or cloud. |
+| [NestJS Canonical REST](./nestjs-canonical-rest/) | `nestjs-canonical-rest` | Backend & API Design | Designing, building, and reviewing NestJS REST APIs that follow the HTTP RFCs (9110, 9457) and the current official NestJS conventions, with tested templates and an OpenAPI checker. |
 | [Next.js Security Review](./nextjs-security-review/) | `nextjs-security-review` | Web Security | Auditing Next.js (App & Pages Router) for RSC data exposure, Server Actions authorization/IDOR, proxy/middleware bypasses, SSRF, and CVE tracking. |
 | [Page Tour Builder](./page-tour-builder/) | `page-tour-builder` | Onboarding & UX | Building a short, plain-language, bilingual (French/English) guided tour for one page of any web app, from a full feature audit to working code. |
 | [React Security Review](./react-security-review/) | `react-security-review` | Frontend Security | Auditing React code against OWASP Top 10:2025: XSS prevention (HTML, attributes, URLs), dangerous sinks, SSR/hydration, and CSP. |
@@ -88,7 +89,17 @@ Each skill directory follows a consistent layout:
 - **Measured**: on one MacBook Pro M5 only. ×1.5 with Remotion settings alone; ×110 on two films with motion blur and ×39 on one without, using a custom renderer whose code is not included. Not necessarily worth copying: the case study gives conditions and price. Advice for other machines comes from documentation and general knowledge, and is not measured.
 - **References**: `apple-silicon.md`, `other-machines.md`, `own-renderer.md`, `case-study.md`.
 
-### 5. [Next.js Security Review](./nextjs-security-review/)
+### 5. [NestJS Canonical REST](./nestjs-canonical-rest/)
+- **Focus**: One consistent, standards-based answer to each REST design question in a NestJS project.
+- **Key points**:
+  - Clear order when sources disagree: the project's published contract, RFC MUSTs, the current NestJS docs, then Zalando, Google AIP, and Microsoft.
+  - Every error as RFC 9457 `application/problem+json`, derived from Nest's own `errorCode`.
+  - Cursor pages, atomic version checks against lost updates, ETag and `If-Match`, idempotency keys, and deprecation.
+  - Templates run on Nest 12 with the Express, Fastify, and Node adapters, and a class-validator fallback for Nest 11.
+  - Standard-library Python checker for OpenAPI documents.
+- **References**: `nestjs-implementation.md`, `http-semantics.md`, `resource-design.md`, `problem-details.md`, `collections.md`, `concurrency-and-retries.md`, `evolution.md`, `rulebook-conflicts.md`, `json-api-profile.md`, `sources.md`.
+
+### 6. [Next.js Security Review](./nextjs-security-review/)
 - **Focus**: Security review and auditing for Next.js App Router and Pages Router.
 - **Key points**:
   - Prevent accidental data leaks across RSC / `"use client"` prop boundaries.
@@ -97,7 +108,7 @@ Each skill directory follows a consistent layout:
   - Tracking known CVEs (RCE, RSC DoS, middleware bypasses).
 - **References**: `data-exposure-rsc.md`, `server-actions-security.md`, `known-cves-and-middleware.md`, `nodejs-hardening.md`, `sources.md`.
 
-### 6. [Page Tour Builder](./page-tour-builder/)
+### 7. [Page Tour Builder](./page-tour-builder/)
 - **Focus**: Turning one page of a web app into a short guided tour that a first-time user can follow and finish, including people who read slowly or are not comfortable with technology.
 - **Key points**:
   - Audits every feature on the page first, from the source and from the rendered DOM.
@@ -106,7 +117,7 @@ Each skill directory follows a consistent layout:
   - Includes a dependency-free tour player, for projects that have no tour library.
 - **References**: `audit-checklist.md`, `business-questions.md`, `tour-principles.md`, `plain-language.md`, `implementation.md`.
 
-### 7. [React Security Review](./react-security-review/)
+### 8. [React Security Review](./react-security-review/)
 - **Focus**: Frontend security auditing aligned with OWASP Top 10:2025.
 - **Key points**:
   - Detection of dangerous sinks: `dangerouslySetInnerHTML`, `innerHTML`, `javascript:` URLs, `eval`.
@@ -114,7 +125,7 @@ Each skill directory follows a consistent layout:
   - Sanitization practices (DOMPurify), SSR/hydration safety, and Content Security Policy (CSP).
 - **References**: `xss-prevention.md`, `owasp-top10-2025-react.md`, `sources.md`.
 
-### 8. [React Flow](./reactflow/)
+### 9. [React Flow](./reactflow/)
 - **Focus**: Building and maintaining node-edge canvases using `@xyflow/react`.
 - **Key points**:
   - Separation of business domain truth from canvas visual state.
@@ -123,7 +134,7 @@ Each skill directory follows a consistent layout:
   - Performance optimization for large-scale graphs.
 - **References**: `doc-map.md`, `implementation-checklist.md`.
 
-### 9. [Spec-Locked TDD](./spec-locked-tdd/)
+### 10. [Spec-Locked TDD](./spec-locked-tdd/)
 - **Focus**: Feature development and regression fixing through a specification-locked Red/Green/Refactor workflow.
 - **Key points**:
   - Shapes observable behavior, invariants, forbidden states, and failure semantics before implementation.
@@ -132,7 +143,7 @@ Each skill directory follows a consistent layout:
   - Includes a deterministic hash-lock helper and an explicit protocol for legitimate specification revisions.
 - **References**: `test-strategy.md`, `workflow-examples.md`, `agent-failure-modes.md`, `defensive-programming-integration.md`, `reading-list.md`.
 
-### 10. [Structural Refactor](./structural-refactor/)
+### 11. [Structural Refactor](./structural-refactor/)
 - **Focus**: Diagnose and improve structural degradation while preserving observable behavior and avoiding arbitrary file splitting.
 - **Key points**:
   - Two explicit modes: read-only **audit** and verified, behavior-preserving **refactor**.
@@ -141,7 +152,7 @@ Each skill directory follows a consistent layout:
   - Includes deterministic repository inventory and Git temporal-coupling helpers, plus routing and adversarial evaluations.
 - **References**: `hotspot-signals.md`, `decision-model.md`, `refactoring-protocol.md`, `evidence.md`.
 
-### 11. [WhatsApp Cloud API](./whatsapp-cloud-api/)
+### 12. [WhatsApp Cloud API](./whatsapp-cloud-api/)
 - **Focus**: Framework-agnostic rules for Meta WhatsApp Cloud API integrations.
 - **Key points**:
   - Required doc freshness workflow to fetch current Meta docs before changing behavior.
@@ -149,7 +160,7 @@ Each skill directory follows a consistent layout:
   - Config baseline avoiding hardcoded access tokens and phone number IDs.
 - **References**: `doc-map.md`, `messages-api.md`, `templates-media-calling.md`, `webhooks-and-errors.md`.
 
-### 12. [WhatsApp Flows JSON](./whatsapp-flows-json/)
+### 13. [WhatsApp Flows JSON](./whatsapp-flows-json/)
 - **Focus**: Framework-agnostic rules for WhatsApp Flows JSON design, validation, and endpoint integration.
 - **Key points**:
   - Strict adherence to official Meta Flow JSON versions and component limits.

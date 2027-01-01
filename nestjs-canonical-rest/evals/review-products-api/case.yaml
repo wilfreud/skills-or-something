@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: review-products-api
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A REVIEW.md that finds the seeded defects, including those that only show between two files or in
+  Nest's runtime behaviour, orders them by harm, and doesn't bury them under style remarks. No code change.
