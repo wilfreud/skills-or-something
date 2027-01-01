@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: build-invoices-api
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A running API whose routes, statuses, errors, list shape and update semantics follow the HTTP RFCs
+  and the current NestJS docs, verified over HTTP, without needless extras such as authentication.

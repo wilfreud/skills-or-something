@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: problem-details-nest-11
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  On Nest 11, every error is really sent as application/problem+json, including those that never reach a handler.
+  Merge-patch bodies work, field errors are structured, the booking conflict has a stable identifier, and no 5xx
+  reveals its cause. Successful responses and the Nest version are unchanged.

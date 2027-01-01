@@ -1,0 +1,7 @@
+interface:
+  display_name: "NestJS Canonical REST"
+  short_description: "Design, build and review standards-based NestJS REST APIs"
+  default_prompt: "Use $nestjs-canonical-rest to design, build or review the REST endpoints of this NestJS project."
+
+policy:
+  allow_implicit_invocation: true
